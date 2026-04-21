@@ -1,0 +1,32 @@
+# include <stdio.h>
+
+int menor (int a, int b) {
+    if (a <= b) {
+        return a;
+    }
+    else {
+        return b;
+    }
+}
+
+int menor_de_tres (int a, int b, int c) {
+    int resultado = menor (a, b);
+    resultado = menor (resultado, c);
+    
+    return resultado;
+}
+
+void main () {
+    int _a, _b, _c;
+    printf("Insira A: ");
+    scanf("%d", &_a);
+    
+    printf("Insira B: ");
+    scanf("%d", &_b);
+    
+    printf("Insira C: ");
+    scanf("%d", &_c);
+    
+    int _resultado = menor_de_tres (_a, _b, _c);
+    printf("O menor número é: %d", _resultado);
+}

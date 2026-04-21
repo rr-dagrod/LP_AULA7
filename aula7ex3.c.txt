@@ -1,0 +1,26 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+// função que retorna um num sorteado de 0 a 9
+int numero() {
+    int retorno = rand() % 10;
+    return retorno;
+}
+
+void main() {
+    int var_1, val_user;
+    srand (time(NULL));
+    var_1 = numero();
+    
+    printf("Tente advinhar o número secreto de 0 a 9!:\n");
+    while(val_user != var_1) {
+        scanf("%d", &val_user);
+        if (val_user == var_1) {
+            printf("Está correto!");
+        }
+        else {
+            printf("Resposta incorreta! Tente novamente.\n");
+        }
+    }
+}

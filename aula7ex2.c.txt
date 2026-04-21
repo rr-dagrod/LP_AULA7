@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+// função que retorna um num sorteado de 0 a 9
+int numero() {
+    int retorno = rand() % 10;
+    return retorno;
+}
+
+void main() {
+    int var_1, var_2, result, val_user;
+    srand (time(NULL));
+    var_1 = numero();
+    var_2 = numero();
+    result = var_1 + var_2;
+    
+    printf("Qual o resultado da soma de %d + %d?\n", var_1, var_2);
+    while(val_user != result) {
+        scanf("%d", &val_user);
+        if (val_user == result) {
+            printf("Está correto!");
+        }
+        else {
+            printf("Resposta incorreta! Tente novamente.\n");
+        }
+    }
+}
